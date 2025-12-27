@@ -1,31 +1,34 @@
-# Hi, I'm Javier Bejarano Jimenez 👋
+Markdown
 
-I am a **Software Engineering** student at **Allegheny College** with a passion for understanding how software interacts with hardware. My work ranges from high-level Python automation to bare-metal Assembly programming.
+# CMPSC 200: Memory Structures in C
 
-## 🛠 Tech Stack
-* **Languages:** Python, C, 6502 Assembly, VBA
-* **Systems:** Memory Management (Stack/Heap), Computer Organization, Low-Level Logic
-* **Tools:** Git, GitHub Actions, VS Code, Pico SDK
+## 📌 Project Overview
+This project explores low-level memory management and dynamic data structures in **C** for the **Raspberry Pi Pico**. It focuses on the transition from high-level abstractions to manual control over the **Stack** and **Heap**, utilizing pointers and structs to build resilient data systems.
+# Memory Structures in C — CMPSC 200
 
-## 🚀 Featured Projects
+This is a personal coursework project that explores manual memory management and dynamic data structures in C. The implementation was designed with minimal-hardware constraints in mind (Raspberry Pi Pico was the target for deployment and testing), but all concepts are applicable to standard desktop C development.
 
-### [Memory-Structures-in-C](https://github.com/javito350/Memory-Structures-in-C)
-* Implemented a **Circular Linked List** on the Raspberry Pi Pico.
-* Managed dynamic memory allocation (Heap) and pointer "re-knitting" for node removal.
-* Developed rigorous logic to handle edge cases like head-node deletion and infinite loops.
+## What I implemented
+- A simple singly-linked list with nodes defined as:
 
-### [6502-Assembly-project](https://github.com/javito350/6502-Assembly-project)
-* **Bare-metal programming** for the MOS 6502 processor.
-* Developed a Fibonacci sequence generator using low-level registers (A, X, Y) and memory mapping.
-* Explored hardware-level signals and instruction sets for system optimization.
+    ```c
+    struct values {
+            int value;
+            struct values *next;
+    };
+    ```
 
-### [File-Sorting-Algorithm-Benchmarker](https://github.com/javito350/File-Sorting-Algorithm-Benchmarker)
-* A **Python** utility that analyzes the efficiency (Big-O) of different sorting algorithms.
-* Built to visualize performance data and optimize data processing workflows.
+- Functions to allocate and link nodes on the heap, remove nodes below a configurable threshold, measure list length and approximate memory footprint, and deallocate the list correctly.
+- A circular linked-list variant where the tail points back to the head; traversal and deletion logic were adapted to handle the circular topology safely.
 
-## 📈 Current Focus
-I am currently diving deeper into **Systems Programming** and exploring how to optimize backend algorithms for resource-constrained environments.
+## Key technical points
+- Node allocation and deallocation use `malloc()` and `free()`; every created node is accounted for and freed during cleanup.
+- Converting the list to a circular form required updating removal logic so that removing the head also re-links the tail to the new head.
+- Traversal of circular lists uses a `do { ... } while (ptr != head);` pattern to visit each node exactly once without risking an infinite loop.
 
----
-📫 **How to reach me:** [bejaranojimenez01@allegheny.edu](mailto:bejaranojimenez01@allegheny.edu)
-📍 **Location:** Meadville, PA
+## Challenges and lessons learned
+- Small changes in list topology (linear → circular) require rethinking stopping conditions and pointer updates—these are easy places to introduce bugs.
+- On constrained hardware, minimizing heap usage and ensuring deterministic cleanup are essential; tracking list size and freeing nodes promptly helped avoid resource issues.
+
+## How I verified the work
+- I built the list from a fixed dataset (an input array processed into nodes), checked list integrity after insertions and removals, validated circular linking behavior, and confirmed that a full deallocation loop freed every node.
