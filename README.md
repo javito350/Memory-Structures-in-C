@@ -1,9 +1,3 @@
-Markdown
-
-# CMPSC 200: Memory Structures in C
-
-## 📌 Project Overview
-This project explores low-level memory management and dynamic data structures in **C** for the **Raspberry Pi Pico**. It focuses on the transition from high-level abstractions to manual control over the **Stack** and **Heap**, utilizing pointers and structs to build resilient data systems.
 # Memory Structures in C — CMPSC 200
 
 This is a personal coursework project that explores manual memory management and dynamic data structures in C. The implementation was designed with minimal-hardware constraints in mind (Raspberry Pi Pico was the target for deployment and testing), but all concepts are applicable to standard desktop C development.
